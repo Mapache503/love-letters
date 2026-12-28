@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flyer Año Nuevo 2027</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter, EB Garamond & Chantelli Antiqua fallback -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        @font-face {
+            font-family: 'Chantelli Antiqua';
+            src: local('Chantelli Antiqua'), local('ChantelliAntiqua'),
+                 url('https://db.onlinewebfonts.com/t/3a4b06b899f5b933b42b9d4c24511a34.woff2') format('woff2');
+            font-display: swap;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top, #D2B3FA 0%, #B080F2 62%, #8F5AD9 100%);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            color: #4A3525;
+        }
+
+        .font-chantelli {
+            font-family: 'Chantelli Antiqua', 'EB Garamond', Georgia, serif;
+        }
+
+        /* Marco principal tipo flyer 9:16 */
+        .flyer-frame {
+            width: 100%;
+            max-width: 400px;
+            min-height: 700px;
+            position: relative;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.12);
+            transition: max-width 0.35s ease, min-height 0.35s ease;
+        }
+
+        /* Modo expandido para leer las cartas completas sin recortes */
+        .flyer-frame.flyer-expanded {
+            max-width: 560px;
+            height: auto;
+            max-height: none;
+            min-height: 0;
+            overflow: visible;
+        }
+
+        /* Control de vistas */
+        .view-panel {
+            display: none;
+            width: 100%;
+            min-height: 100%;
+        }
+
+        .view-panel.active {
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 0.35s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Vista Inicio */
+        #viewHome {
+            background: linear-gradient(165deg, #F5EEFF 0%, #D9C3FA 52%, #B080F2 100%);
+            color: #352759;
+            min-height: 700px;
+            position: relative;
+            border-radius: 28px;
+            overflow: hidden;
+        }
+
+        #fireworksCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        .home-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Vista Carta 2026 (Blanco crema / piel) */
+        #viewCarta2026 {
+            background: linear-gradient(170deg, #FFFBF5 0%, #FDF3E7 55%, #F6E4D0 100%);
+            color: #4A3525;
+            height: auto;
+            min-height: 100%;
+            border-radius: 28px;
+        }
+
+        /* Vista Carta 2027 (Dorado claro) */
+        #viewCarta2027 {
+            background: linear-gradient(170deg, #FBF0C9 0%, #F7E7B4 50%, #EED998 100%);
+            color: #4A3B12;
+            height: auto;
+            min-height: 100%;
+            border-radius: 28px;
+        }
+
+        /* Vista Planes de este nuevo año */
+        #viewPlanes2027 {
+            background: linear-gradient(170deg, #FAF7FF 0%, #EFE7FF 55%, #E3D6FF 100%);
+            color: #352759;
+            height: auto;
+            min-height: 100%;
+            border-radius: 28px;
+        }
+
+        /* Botones de cartas */
+        .btn-carta-2026 {
+            background: linear-gradient(135deg, #FFF8F0 0%, #F8E8D8 100%);
+            color: #4A3525;
+            border: 1px solid #E8D0B8;
+        }
+        .btn-carta-2026:hover {
+            background: linear-gradient(135deg, #FFFFFF 0%, #FDEEE0 100%);
+        }
+
+        .btn-carta-2027 {
+            background: linear-gradient(135deg, #FBF0C9 0%, #EED998 100%);
+            color: #4A3B12;
+            border: 1px solid #DFC77A;
+        }
+        .btn-carta-2027:hover {
+            background: linear-gradient(135deg, #FFF6D6 0%, #F5E3A8 100%);
+        }
+
+        .btn-planes-2027 {
+            background: linear-gradient(135deg, #FAF6FF 0%, #ECE2FF 100%);
+            color: #352759;
+            border: 1px solid #D5C4FA;
+        }
+        .btn-planes-2027:hover {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F4EEFF 100%);
+        }
+
+        /* Botones de cartas */
+        .btn-carta-2026 {
+            background: linear-gradient(135deg, #FFF8F0 0%, #F8E8D8 100%);
+            color: #4A3525;
+            border: 1px solid #E8D0B8;
+        }
+        .btn-carta-2026:hover {
+            background: linear-gradient(135deg, #FFFFFF 0%, #FDEEE0 100%);
+        }
+
+        .btn-carta-2027 {
+            background: linear-gradient(135deg, #FBF0C9 0%, #EED998 100%);
+            color: #4A3B12;
+            border: 1px solid #DFC77A;
+        }
+        .btn-carta-2027:hover {
+            background: linear-gradient(135deg, #FFF6D6 0%, #F5E3A8 100%);
+        }
+
+        .btn-planes-2027 {
+            background: linear-gradient(135deg, #F3F0FF 0%, #E2D8FD 100%);
+            color: #352759;
+            border: 1px solid #C8B8F2;
+        }
+        .btn-planes-2027:hover {
+            background: linear-gradient(135deg, #FAF8FF 0%, #ECE4FF 100%);
+        }
+
+        /* Galería Polaroid para Fotos de 2026 */
+        .polaroid-card {
+            background: #FFFFFF;
+            padding: 8px 8px 14px 8px;
+            border-radius: 6px;
+            box-shadow: 0 10px 24px rgba(74, 53, 37, 0.16), 0 0 0 1px rgba(74, 53, 37, 0.08);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .polaroid-card:hover {
+            transform: translateY(-3px) rotate(0deg) !important;
+            box-shadow: 0 16px 30px rgba(74, 53, 37, 0.22);
+        }
+        .polaroid-img {
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 3px;
+            display: block;
+            background: #EFE3D5;
+        }
+
+        /* Galería Polaroid para Fotos de 2027 */
+        .polaroid-card-gold {
+            background: #FFFDF5;
+            padding: 8px 8px 14px 8px;
+            border-radius: 6px;
+            box-shadow: 0 10px 24px rgba(74, 59, 18, 0.18), 0 0 0 1px rgba(138, 109, 29, 0.16);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .polaroid-card-gold:hover {
+            transform: translateY(-3px) rotate(0deg) !important;
+            box-shadow: 0 16px 30px rgba(74, 59, 18, 0.25);
+        }
+        .polaroid-img-gold {
+            width: 100%;
+            object-fit: cover;
+            border-radius: 3px;
+            display: block;
+            background: #F4E4B0;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="fireworksCanvas"></canvas>
+
+    <div id="flyerFrame" class="flyer-frame">
+
+        <!-- ===================== VISTA INICIO ===================== -->
+        <div id="viewHome" class="view-panel active">
+            <div class="home-content w-full h-full flex flex-col justify-between p-6">
+                <!-- Barra superior -->
+                <div class="flex items-center justify-between">
+                    <button type="button" id="btnShare" class="px-3.5 py-2 rounded-full bg-white/75 hover:bg-white border border-[#E2C8AE] text-xs font-semibold text-[#4A3525] transition active:scale-95 flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-share-nodes"></i> Compartir
+                    </button>
+                    <button type="button" id="btnOpenConfig" class="w-9 h-9 rounded-full bg-white/75 hover:bg-white border border-[#E2C8AE] text-[#4A3525] flex items-center justify-center transition active:scale-95 shadow-sm" title="Configurar enlaces">
+                        <i class="fa-solid fa-gear"></i>
+                    </button>
+                </div>
+
+                <!-- Encabezado y Temporizador -->
+                <div class="text-center my-6">
+                    <span class="inline-block px-3 py-1 rounded-full bg-[#6E4F38]/10 border border-[#C8A686]/50 text-[#7A563B] text-[11px] font-semibold tracking-[0.2em] uppercase mb-3">
+                        ✨ Cuenta Regresiva
+                    </span>
+                    <h1 class="text-5xl font-extrabold tracking-tight bg-gradient-to-b from-[#6E4F38] via-[#8B6547] to-[#B0835A] bg-clip-text text-transparent drop-shadow-sm">
+                        2027
+                    </h1>
+                    <p id="statusSubtitle" class="text-xs text-[#6E533E] mt-1.5">
+                        Cada segundo nos acerca a un nuevo comienzo y año juntos
+                    </p>
+
+                    <!-- Cajas del reloj -->
+                    <div class="grid grid-cols-4 gap-2.5 mt-6">
+                        <div class="bg-white/75 border border-[#E5CCB4] rounded-2xl py-3 px-1 shadow-sm">
+                            <div id="cdDays" class="text-2xl font-bold text-[#4A3525] tabular-nums">00</div>
+                            <div class="text-[10px] uppercase tracking-wider text-[#8B6547] mt-0.5">Días</div>
+                        </div>
+                        <div class="bg-white/75 border border-[#E5CCB4] rounded-2xl py-3 px-1 shadow-sm">
+                            <div id="cdHours" class="text-2xl font-bold text-[#4A3525] tabular-nums">00</div>
+                            <div class="text-[10px] uppercase tracking-wider text-[#8B6547] mt-0.5">Hrs</div>
+                        </div>
+                        <div class="bg-white/75 border border-[#E5CCB4] rounded-2xl py-3 px-1 shadow-sm">
+                            <div id="cdMinutes" class="text-2xl font-bold text-[#4A3525] tabular-nums">00</div>
+                            <div class="text-[10px] uppercase tracking-wider text-[#8B6547] mt-0.5">Min</div>
+                        </div>
+                        <div class="bg-white/75 border border-[#E5CCB4] rounded-2xl py-3 px-1 shadow-sm">
+                            <div id="cdSeconds" class="text-2xl font-bold text-[#9C6B3F] tabular-nums">00</div>
+                            <div class="text-[10px] uppercase tracking-wider text-[#8B6547] mt-0.5">Seg</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botones de Cartas y Linktree -->
+                <div class="flex flex-col gap-3">
+                    <!-- Apartado 1: Carta 2026 Ábreme -->
+                    <button type="button" id="btnOpenCarta2026" class="btn-carta-2026 w-full py-3.5 px-4 rounded-2xl font-semibold text-sm shadow-lg transition transform active:scale-[0.98] flex items-center justify-between">
+                        <span class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-envelope-open-text text-[#8B6547]"></i>
+                            Carta 2026 Ábreme
+                        </span>
+                        <i class="fa-solid fa-chevron-right text-xs opacity-70"></i>
+                    </button>
+
+                    <!-- Apartado 2: Carta 2027 -->
+                    <button type="button" id="btnOpenCarta2027" class="btn-carta-2027 w-full py-3.5 px-4 rounded-2xl font-semibold text-sm shadow-lg transition transform active:scale-[0.98] flex items-center justify-between">
+                        <span class="flex items-center gap-2.5">
+                            <i id="iconCarta2027" class="fa-solid fa-lock text-[#8A6D1D]"></i>
+                            Carta 2027
+                        </span>
+                        <span id="badgeCarta2027" class="text-[11px] font-semibold opacity-80 flex items-center gap-1.5">
+                            Bloqueada
+                        </span>
+                    </button>
+
+                    <!-- Apartado 3: Planes de este nuevo año -->
+                    <button type="button" id="btnOpenPlanes2027" class="btn-planes-2027 w-full py-3.5 px-4 rounded-2xl font-semibold text-sm shadow-lg transition transform active:scale-[0.98] flex items-center justify-between">
+                        <span class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-list-check text-[#6D4CC2]"></i>
+                            Planes de este nuevo año
+                        </span>
+                        <i class="fa-solid fa-chevron-right text-xs opacity-70"></i>
+                    </button>
+
+                    <!-- Separador -->
+                    <div id="linksDivider" class="hidden items-center gap-3 my-1">
+                        <div class="h-px flex-1 bg-[#D8BC9F]"></div>
+                        <span class="text-[10px] uppercase tracking-widest text-[#8B6547]">Enlaces</span>
+                        <div class="h-px flex-1 bg-[#D8BC9F]"></div>
+                    </div>
+
+                    <!-- Contenedor dinámico de Linktree -->
+                    <div id="linksContainer" class="flex flex-col gap-2.5"></div>
+                </div>
+
+                <!-- Pie de página -->
+                <div class="mt-6 flex items-center justify-between">
+                    <span class="text-[11px] text-[#7A5B43]">Hecho con 💙 para mi pulguita para este 2027</span>
+                    <button type="button" id="btnTestFireworks" class="px-3 py-1.5 rounded-full bg-white/75 hover:bg-white border border-[#E2C8AE] text-[11px] font-medium text-[#6E4F38] transition active:scale-95 flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Fuegos
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================== VISTA CARTA 2026 ===================== -->
+        <div id="viewCarta2026" class="view-panel">
+            <div class="w-full flex flex-col p-6 sm:p-8">
+                <div class="flex items-center justify-between pb-3 border-b border-[#E6D0BA] shrink-0">
+                    <button type="button" id="btnBackFrom2026" class="px-3.5 py-1.5 rounded-full bg-white/65 hover:bg-white border border-[#DEC4AA] text-xs font-semibold text-[#4A3525] transition active:scale-95 flex items-center gap-1.5">
+                        <i class="fa-solid fa-arrow-left"></i> Volver
+                    </button>
+                    <button type="button" id="btnEdit2026" class="px-3.5 py-1.5 rounded-full bg-[#6E4F38] hover:bg-[#5A3F2B] text-xs font-semibold text-[#FFF8F0] transition active:scale-95 flex items-center gap-1.5">
+                        <i class="fa-solid fa-pen"></i> <span id="labelEdit2026">Editar</span>
+                    </button>
+                </div>
+
+                <div class="text-center my-5 shrink-0">
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#9A7455]">• Para ti •</p>
+                    <h2 class="font-chantelli text-3xl sm:text-4xl font-semibold text-[#4A3525] mt-1 tracking-wide">Carta 2026</h2>
+                    <div class="w-16 h-0.5 bg-[#CFAF8F] mx-auto mt-2.5 rounded-full"></div>
+                </div>
+
+                <div id="readCarta2026" class="font-chantelli w-full bg-white/55 border border-[#EAD5BF] rounded-2xl px-6 sm:px-8 py-7 text-center text-[16px] sm:text-[17px] leading-[1.85] text-[#4A3525] whitespace-pre-wrap overflow-visible"></div>
+
+                <div id="editCarta2026" class="hidden w-full flex flex-col gap-3">
+                    <textarea id="textareaCarta2026" rows="16" class="font-chantelli w-full bg-white/85 border border-[#CFAF8F] rounded-2xl p-5 text-center text-[15px] leading-relaxed text-[#4A3525] focus:outline-none focus:ring-2 focus:ring-[#9A7455] resize-y"></textarea>
+                    <button type="button" id="btnSave2026" class="w-full py-3 rounded-xl bg-[#6E4F38] hover:bg-[#5A3F2B] text-[#FFF8F0] font-bold text-sm transition active:scale-95 shrink-0">
+                        Guardar Carta 2026
+                    </button>
+                </div>
+
+                <!-- Galería inferior estilo Polaroid: Fotos de 2026 -->
+                <div id="photos2026Section" class="mt-8 pt-6 border-t border-[#E6D0BA]">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-[#4A3525] text-[#FFF8F0] text-xs font-bold flex items-center justify-center">2</span>
+                            <h3 class="text-sm font-bold text-[#4A3525]">Fotos de 2026</h3>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span id="photos2026Count" class="text-xs font-semibold text-[#8B6547]">6 de 6</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-[#7A5B43] mb-4">
+                        Nuestros mejores recuerdos juntos en 2026.
+                    </p>
+
+                    <div id="photos2026Grid" class="flex flex-col gap-4"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================== VISTA CARTA 2027 ===================== -->
+        <div id="viewCarta2027" class="view-panel">
+            <div class="w-full flex flex-col p-6 sm:p-8">
+                <div class="flex items-center justify-between pb-3 border-b border-[#DFC77A] shrink-0">
+                    <button type="button" id="btnBackFrom2027" class="px-3.5 py-1.5 rounded-full bg-white/65 hover:bg-white border border-[#D8BC65] text-xs font-semibold text-[#4A3B12] transition active:scale-95 flex items-center gap-1.5">
+                        <i class="fa-solid fa-arrow-left"></i> Volver
+                    </button>
+                    <button type="button" id="btnEdit2027" class="px-3.5 py-1.5 rounded-full bg-[#6B5314] hover:bg-[#54400E] text-xs font-semibold text-[#FBF0C9] transition active:scale-95 flex items-center gap-1.5">
+                        <i class="fa-solid fa-pen"></i> <span id="labelEdit2027">Editar</span>
+                    </button>
+                </div>
+
+                <div class="text-center my-5 shrink-0">
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8A6D1D]">• Nuevos comienzos •</p>
+                    <h2 class="font-chantelli text-3xl sm:text-4xl font-semibold text-[#4A3B12] mt-1 tracking-wide">Carta 2027</h2>
+                    <div class="w-16 h-0.5 bg-[#C8A746] mx-auto mt-2.5 rounded-full"></div>
+                </div>
+
+                <div id="readCarta2027" class="font-chantelli w-full bg-white/55 border border-[#E0C775] rounded-2xl px-6 sm:px-8 py-7 text-center text-[16px] sm:text-[17px] leading-[1.85] text-[#4A3B12] whitespace-pre-wrap overflow-visible"></div>
+
+                <div id="editCarta2027" class="hidden w-full flex flex-col gap-3">
+                    <textarea id="textareaCarta2027" rows="16" class="font-chantelli w-full bg-white/85 border border-[#C8A746] rounded-2xl p-5 text-center text-[15px] leading-relaxed text-[#4A3B12] focus:outline-none focus:ring-2 focus:ring-[#9E7D20] resize-y"></textarea>
+                    <button type="button" id="btnSave2027" class="w-full py-3 rounded-xl bg-[#6B5314] hover:bg-[#54400E] text-[#FBF0C9] font-bold text-sm transition active:scale-95 shrink-0">
+                        Guardar Carta 2027
+                    </button>
+                </div>
+
+                <!-- Galería inferior estilo Polaroid: Fotos de 2027 -->
+                <div id="photos2027Section" class="mt-8 pt-6 border-t border-[#DFC77A]">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full bg-[#4A3B12] text-[#FBF0C9] text-xs font-bold flex items-center justify-center">2</span>
+                            <h3 class="text-sm font-bold text-[#4A3B12]">Fotos de 2027</h3>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span id="photos2027Count" class="text-xs font-semibold text-[#8A6D1D]">6 de 6</span>
+                            <label for="inputPhotos2027" class="cursor-pointer px-2.5 py-1 rounded-full bg-[#6B5314] hover:bg-[#54400E] text-[#FBF0C9] text-[11px] font-semibold transition active:scale-95">
+                                <i class="fa-solid fa-images mr-1"></i>Subir
+                            </label>
+                            <input type="file" id="inputPhotos2027" accept="image/*" multiple class="hidden">
+                        </div>
+                    </div>
+                    <p class="text-xs text-[#6B5314] mb-4">
+                        De 3 a 6. La primera es la portada: lo primero que ve al abrir el enlace.
+                    </p>
+
+                    <div id="photos2027Grid" class="flex flex-col gap-4"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================== VISTA PLANES DE ESTE NUEVO AÑO ===================== -->
+        <div id="viewPlanes2027" class="view-panel">
+            <div class="w-full flex flex-col p-6 sm:p-8">
+                <div class="flex items-center justify-between pb-3 border-b border-[#CFC2F2] shrink-0">
+                    <button type="button" id="btnBackFromPlanes" class="px-3.5 py-1.5 rounded-full bg-white/70 hover:bg-white border border-[#C6B6EE] text-xs font-semibold text-[#352759] transition active:scale-95 flex items-center gap-1.5">
+                        <i class="fa-solid fa-arrow-left"></i> Volver
+                    </button>
+                    <button type="button" id="btnEditPlanes" class="px-3.5 py-1.5 rounded-full bg-[#5B3EB0] hover:bg-[#493092] text-xs font-semibold text-[#F8F6FF] transition active:scale-95 flex items-center gap-1.5">
+                        <i class="fa-solid fa-pen"></i> <span id="labelEditPlanes">Editar</span>
+                    </button>
+                </div>
+
+                <div class="text-center my-5 shrink-0">
+                    <p class="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#6D4CC2]">• Metas juntos •</p>
+                    <h2 class="font-chantelli text-3xl sm:text-4xl font-semibold text-[#352759] mt-1 tracking-wide">Planes de este nuevo año</h2>
+                    <div class="w-16 h-0.5 bg-[#A992E6] mx-auto mt-2.5 rounded-full"></div>
+                </div>
+
+                <div id="readPlanes2027" class="w-full flex flex-col gap-3.5"></div>
+
+                <div id="editPlanes2027" class="hidden w-full flex flex-col gap-3">
+                    <textarea id="textareaPlanes2027" rows="12" class="font-chantelli w-full bg-white/85 border border-[#B5A0EA] rounded-2xl p-5 text-center text-[15px] leading-relaxed text-[#352759] focus:outline-none focus:ring-2 focus:ring-[#6D4CC2] resize-y"></textarea>
+                    <button type="button" id="btnSavePlanes" class="w-full py-3 rounded-xl bg-[#5B3EB0] hover:bg-[#493092] text-[#F8F6FF] font-bold text-sm transition active:scale-95 shrink-0">
+                        Guardar Planes
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===================== MODAL CONFIGURAR ENLACES ===================== -->
+    <div id="configModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+        <div class="w-full max-w-md bg-[#12162b] border border-white/15 rounded-3xl p-6 shadow-2xl">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base font-bold text-white">Configurar enlaces</h3>
+                <button type="button" id="btnCloseConfig" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-slate-300 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="configLinksList" class="flex flex-col gap-3 max-h-64 overflow-y-auto pr-1"></div>
+            <button type="button" id="btnAddLink" class="mt-3 w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-dashed border-white/25 text-xs font-semibold text-amber-200 transition">
+                + Agregar enlace
+            </button>
+            <button type="button" id="btnSaveConfig" class="mt-4 w-full py-3 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 text-slate-900 font-bold text-sm transition active:scale-95">
+                Guardar cambios
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast de notificaciones (reemplazo de alert) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-full bg-slate-900/95 border border-white/15 text-xs font-medium text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+        Listo
+    </div>
+
+    <script>
+        (function () {
+            const KEY_CARTA_2026 = 'flyer_carta_2026_v4';
+            const KEY_CARTA_2027 = 'flyer_carta_2027_v3';
+            const KEY_PLANES_2027 = 'flyer_planes_2027_v1';
+            const KEY_LINKS = 'flyer_links_2027_v3';
+            const KEY_PHOTOS_2027 = 'flyer_photos_2027_v1';
+
+            const defaultPhotos2026 = [
+                {
+                    label: 'Foto 1',
+                    sublabel: 'Portada · Lo primero que ve',
+                    url: 'https://i.postimg.cc/NMjkm8L5/1.jpg',
+                    tilt: '-1deg',
+                    isCover: true
+                },
+                {
+                    label: 'Foto 2',
+                    sublabel: '',
+                    url: 'https://i.postimg.cc/Pq326FGh/2-2.jpg',
+                    tilt: '-1.5deg'
+                },
+                {
+                    label: 'Foto 3',
+                    sublabel: '',
+                    url: 'https://i.postimg.cc/vBZtf7DT/3.jpg',
+                    tilt: '1.5deg'
+                },
+                {
+                    label: 'Foto 4',
+                    sublabel: '',
+                    url: 'https://i.postimg.cc/q7LGNDB2/4.jpg',
+                    tilt: '-1.2deg'
+                },
+                {
+                    label: 'Foto 5',
+                    sublabel: '',
+                    url: 'https://i.postimg.cc/SXn95rMx/5.jpg',
+                    tilt: '1.2deg'
+                },
+                {
+                    label: 'Foto 6',
+                    sublabel: '',
+                    url: 'https://i.postimg.cc/d7hCXBys/6.jpg',
+                    tilt: '-0.8deg'
+                }
+            ];
+
+            const defaultPhotos2027 = [
+                {
+                    label: 'Portada 2027',
+                    sublabel: 'Lo primero que ve',
+                    url: 'https://placehold.co/800x520/F6E5AC/4A3B12?text=Portada+2027',
+                    tilt: '-1deg',
+                    isCover: true
+                },
+                {
+                    label: 'Meta 2',
+                    sublabel: '',
+                    url: 'https://placehold.co/500x540/FBF0C9/4A3B12?text=2027+Foto+2',
+                    tilt: '-1.5deg'
+                },
+                {
+                    label: 'Meta 3',
+                    sublabel: '',
+                    url: 'https://placehold.co/500x540/EFE0A8/4A3B12?text=2027+Foto+3',
+                    tilt: '1.5deg'
+                },
+                {
+                    label: 'Meta 4',
+                    sublabel: '',
+                    url: 'https://placehold.co/500x540/F8EBBE/4A3B12?text=2027+Foto+4',
+                    tilt: '-1.2deg'
+                },
+                {
+                    label: 'Meta 5',
+                    sublabel: '',
+                    url: 'https://placehold.co/500x540/EEDB9B/4A3B12?text=2027+Foto+5',
+                    tilt: '1.2deg'
+                },
+                {
+                    label: 'Meta 6',
+                    sublabel: '',
+                    url: 'https://placehold.co/500x540/FDF4D4/4A3B12?text=2027+Foto+6',
+                    tilt: '-0.8deg'
+                }
+            ];
+
+            const defaultCarta2026 = `Este año no fue lo mejor para ti y todo a sido por culpa y errores míos , pido perdón no solo por mis acciones también por el daño que te e causado me destruye y me duele saber que te hice mucho daño intento mejorar, pero cada intento* lo empeoró más, no puedo decir más nada y que un perdón, se que me en equivocado en muchas cosas, las cuales me arrepiento como no tienes idea.
+
+pido perdón, para que no te vayas, te necesito, te necesito conmigo, sin ti nunca hubiera aprendido que es el amor , sin ti nunca me hubiera dado cuenta de muchas cosas , no solo eres parte de mi dependencia emocional si no que también eres parte de mi corazón..
+
+De verdad quiero que me perdones, quiero arreglar esto, porque enserió, enserió, eres como mi oxígeno, mi corazón, sin ti no viviría feliz, si no te tengo siento un vacio inexplicable, me imagino una vida y un futuro contigo, verte..
+
+Mi amor .. mi niña linda mi pulguita preciosa .. eres la persona más importante en mi vida y no puedo imaginar un futuro sin ti, me duele pensar que te he lastimado y que te he hecho dudar de mi amor por ti, quiero que sepas que te amo más que nada en este mundo, eres mi todo, mi razón de ser, y estoy dispuesto a hacer cualquier cosa para recuperar tu confianza y tu amor..
+
+quiero que este año sea diferente, que sea mucho mejor para los dos, quiero demostrarte con hechos que puedo hacer las cosas bien, que no tengas que volver a dudar de cuánto te amo ni de lo importante que eres para mí, quiero que construyamos recuerdos bonitos.. te amo mi pulguita`;
+
+            const defaultCarta2027 = `Pulguita linda , quiero empezar este nuevo año. 2027 diciéndote lo mucho que te amo, este año quieor que sea muy diferente a los anteriores no solo vamos a estar juntos si no que también pasaremos más tiempo ambos iremos a la universidad y nos veremos más seguido , quiero que este año sea en el que te demuestre cuánto he aprendido, cuánto estoy dispuesto a mejorar y lo mucho que deseo hacerte feliz, quiero que podamos mirar atrás y sentirnos orgullosos de todo lo que superamos juntos, porque mi mayor deseo es seguir caminando de tu mano y construir nuestro futuro juntos , quiero seguir a tu lado disfrutar cada día cada momento contigo ..
+
+deseo ser tu novio de corazón te lo digo por medio de esta carta y te lo diré en persona yo te amo y te demostraré lo mucho que te amo y respeto te amo mi pulguita linda , este año y los siguientes te escojo a ti ✨✨.`;
+
+            const defaultPlanes2027 = `✨ Nuestros planes para este 2027 ✨
+
+1. Pasar más tiempo juntos en la universidad.
+2. Pasar todas las materias en limpio ambos.
+3. Tener citas bonitas y crear nuevos recuerdos cada mes.
+4. Apoyarnos en nuestras metas y estudios.
+5. Cuidarnos, escucharnos y seguir creciendo juntos.
+6. Disfrutar cada día a tu lado ✨.`;
+
+            const defaultLinks = [];
+
+            // Referencias principales de vistas, cartas y planes
+            const flyerFrame = document.getElementById('flyerFrame');
+            const viewHome = document.getElementById('viewHome');
+            const viewCarta2026 = document.getElementById('viewCarta2026');
+            const viewCarta2027 = document.getElementById('viewCarta2027');
+            const viewPlanes2027 = document.getElementById('viewPlanes2027');
+
+            const readCarta2026 = document.getElementById('readCarta2026');
+            const editCarta2026 = document.getElementById('editCarta2026');
+            const textareaCarta2026 = document.getElementById('textareaCarta2026');
+            const labelEdit2026 = document.getElementById('labelEdit2026');
+
+            const readCarta2027 = document.getElementById('readCarta2027');
+            const editCarta2027 = document.getElementById('editCarta2027');
+            const textareaCarta2027 = document.getElementById('textareaCarta2027');
+            const labelEdit2027 = document.getElementById('labelEdit2027');
+
+            const readPlanes2027 = document.getElementById('readPlanes2027');
+            const editPlanes2027 = document.getElementById('editPlanes2027');
+            const textareaPlanes2027 = document.getElementById('textareaPlanes2027');
+            const labelEditPlanes = document.getElementById('labelEditPlanes');
+
+            const toast = document.getElementById('toast');
+            let toastTimer = null;
+
+            function showToast(msg) {
+                toast.textContent = msg;
+                toast.classList.remove('opacity-0');
+                toast.classList.add('opacity-100');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.classList.remove('opacity-100');
+                    toast.classList.add('opacity-0');
+                }, 2600);
+            }
+
+            function showView(targetView) {
+                [viewHome, viewCarta2026, viewCarta2027, viewPlanes2027].forEach(v => v.classList.remove('active'));
+                targetView.classList.add('active');
+                if (targetView === viewCarta2026 || targetView === viewCarta2027 || targetView === viewPlanes2027) {
+                    flyerFrame.classList.add('flyer-expanded');
+                } else {
+                    flyerFrame.classList.remove('flyer-expanded');
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function renderPlanesCards(text) {
+                readPlanes2027.innerHTML = '';
+                const lines = (text || '')
+                    .split('\n')
+                    .map(l => l.trim())
+                    .filter(Boolean);
+
+                if (!lines.length) return;
+
+                const styles = [
+                    {
+                        card: 'bg-gradient-to-r from-white/90 to-[#F3EEFF] border border-[#D4C4FA] shadow-sm',
+                        badge: 'bg-[#5B3EB0] text-white',
+                        icon: 'fa-solid fa-graduation-cap text-[#6D4CC2]'
+                    },
+                    {
+                        card: 'bg-gradient-to-r from-[#FFFDF7] to-[#FBF0C9]/70 border border-[#E6D08A] shadow-sm',
+                        badge: 'bg-[#8A6D1D] text-white',
+                        icon: 'fa-solid fa-award text-[#9E7D20]'
+                    },
+                    {
+                        card: 'bg-gradient-to-r from-[#F0F7FF] to-[#E2EEFF] border border-[#BDD6FA] shadow-sm',
+                        badge: 'bg-[#2563EB] text-white',
+                        icon: 'fa-solid fa-heart text-[#3B82F6]'
+                    },
+                    {
+                        card: 'bg-gradient-to-r from-[#FAF5FF] to-[#F1E6FF] border border-[#D8B4FE] shadow-sm',
+                        badge: 'bg-[#7C3AED] text-white',
+                        icon: 'fa-solid fa-book-open text-[#9333EA]'
+                    },
+                    {
+                        card: 'bg-gradient-to-r from-[#FFF8F2] to-[#FDEBD9] border border-[#EED0B5] shadow-sm',
+                        badge: 'bg-[#8B6547] text-white',
+                        icon: 'fa-solid fa-hand-holding-heart text-[#9A7455]'
+                    },
+                    {
+                        card: 'bg-gradient-to-r from-[#F3F0FF] to-[#E8E0FF] border border-[#C5B3F5] shadow-sm',
+                        badge: 'bg-[#4F46E5] text-white',
+                        icon: 'fa-solid fa-sparkles text-[#6366F1]'
+                    }
+                ];
+
+                let cardIndex = 0;
+                lines.forEach((line) => {
+                    const match = line.match(/^(\d+)\.\s*(.+)$/);
+                    if (!match) {
+                        const header = document.createElement('p');
+                        header.className = 'font-chantelli text-center text-base font-semibold text-[#4B3680] mb-1';
+                        header.textContent = line;
+                        readPlanes2027.appendChild(header);
+                        return;
+                    }
+
+                    const num = match[1];
+                    const content = match[2];
+                    const st = styles[cardIndex % styles.length];
+                    cardIndex++;
+
+                    const card = document.createElement('div');
+                    card.className = `${st.card} rounded-2xl p-4 flex items-center gap-3.5 transition transform hover:-translate-y-0.5`;
+                    card.innerHTML = `
+                        <span class="w-8 h-8 rounded-full ${st.badge} text-xs font-bold flex items-center justify-center shrink-0 shadow-sm">${num}</span>
+                        <p class="font-chantelli text-[15.5px] sm:text-[16px] leading-snug text-[#2E224A] flex-1">${content}</p>
+                        <i class="${st.icon} text-base opacity-85 shrink-0"></i>
+                    `;
+                    readPlanes2027.appendChild(card);
+                });
+            }
+
+            function renderLetters() {
+                const c2026 = localStorage.getItem(KEY_CARTA_2026) || defaultCarta2026;
+                const c2027 = localStorage.getItem(KEY_CARTA_2027) || defaultCarta2027;
+                const p2027 = localStorage.getItem(KEY_PLANES_2027) || defaultPlanes2027;
+                readCarta2026.textContent = c2026;
+                textareaCarta2026.value = c2026;
+                readCarta2027.textContent = c2027;
+                textareaCarta2027.value = c2027;
+                renderPlanesCards(p2027);
+                textareaPlanes2027.value = p2027;
+            }
+
+            // Galería Fotos de 2026 estilo Polaroid (fijas con URLs directas)
+            const photos2026Grid = document.getElementById('photos2026Grid');
+            const photos2026Count = document.getElementById('photos2026Count');
+
+            function createPolaroidElement(photo, index, isCover = false) {
+                const card = document.createElement('div');
+                card.className = 'polaroid-card relative';
+                card.style.transform = `rotate(${photo.tilt || '0deg'})`;
+
+                const imgWrapper = document.createElement('div');
+                imgWrapper.className = 'relative overflow-hidden rounded-[3px] bg-[#EFE3D5]';
+
+                const img = document.createElement('img');
+                img.src = photo.url;
+                img.alt = photo.label || `Foto ${index + 1}`;
+                img.className = 'polaroid-img w-full h-auto object-contain';
+                img.onerror = function () {
+                    this.onerror = null;
+                    this.src = `https://placehold.co/600x450/EFE2D2/4A3525?text=Foto+${index + 1}`;
+                };
+
+                imgWrapper.appendChild(img);
+
+                if (isCover) {
+                    const overlay = document.createElement('div');
+                    overlay.className = 'absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-black/70 via-black/30 to-transparent text-left';
+                    overlay.innerHTML = `
+                        <div class="text-white font-bold text-base leading-tight">${photo.label || 'Foto 1'}</div>
+                        <div class="text-white/90 text-xs">${photo.sublabel || 'Portada · Lo primero que ve'}</div>
+                    `;
+                    imgWrapper.appendChild(overlay);
+                }
+
+                card.appendChild(imgWrapper);
+
+                const caption = document.createElement('div');
+                caption.className = 'mt-2 text-center text-xs font-semibold text-[#4A3525] font-chantelli tracking-wide';
+                caption.textContent = photo.label || `Foto ${index + 1}`;
+                card.appendChild(caption);
+
+                return card;
+            }
+
+            function renderPhotos2026() {
+                const photos = defaultPhotos2026;
+                photos2026Count.textContent = `${photos.length} de 6`;
+                photos2026Grid.innerHTML = '';
+
+                if (!photos.length) return;
+
+                photos2026Grid.appendChild(createPolaroidElement(photos[0], 0, true));
+
+                for (let i = 1; i < photos.length; i += 2) {
+                    const pair = photos.slice(i, i + 2);
+                    if (pair.length === 1) {
+                        const soloWrap = document.createElement('div');
+                        soloWrap.className = 'w-1/2 mx-auto';
+                        soloWrap.appendChild(createPolaroidElement(pair[0], i, false));
+                        photos2026Grid.appendChild(soloWrap);
+                    } else {
+                        const row = document.createElement('div');
+                        row.className = 'grid grid-cols-2 gap-3.5 items-center';
+                        pair.forEach((p, idx) => {
+                            row.appendChild(createPolaroidElement(p, i + idx, false));
+                        });
+                        photos2026Grid.appendChild(row);
+                    }
+                }
+            }
+
+            // Galería Fotos de 2027 estilo Polaroid
+            const photos2027Grid = document.getElementById('photos2027Grid');
+            const photos2027Count = document.getElementById('photos2027Count');
+            const inputPhotos2027 = document.getElementById('inputPhotos2027');
+
+            function getPhotos2027() {
+                try {
+                    const saved = localStorage.getItem(KEY_PHOTOS_2027);
+                    if (!saved) return defaultPhotos2027;
+                    const parsed = JSON.parse(saved);
+                    return Array.isArray(parsed) && parsed.length ? parsed : defaultPhotos2027;
+                } catch (e) {
+                    return defaultPhotos2027;
+                }
+            }
+
+            function savePhotos2027(list) {
+                try {
+                    localStorage.setItem(KEY_PHOTOS_2027, JSON.stringify(list));
+                } catch (e) {
+                    showToast('Fotos cargadas para esta sesión');
+                }
+            }
+
+            function createPolaroidGoldElement(photo, index, isCover = false) {
+                const card = document.createElement('div');
+                card.className = 'polaroid-card-gold relative';
+                card.style.transform = `rotate(${photo.tilt || '0deg'})`;
+
+                const imgWrapper = document.createElement('div');
+                imgWrapper.className = 'relative overflow-hidden rounded-[3px]';
+
+                const img = document.createElement('img');
+                img.src = photo.url;
+                img.alt = photo.label || `Foto 2027 ${index + 1}`;
+                img.className = isCover ? 'polaroid-img-gold h-56 sm:h-64' : 'polaroid-img-gold h-44 sm:h-48';
+                img.onerror = function () {
+                    this.onerror = null;
+                    this.src = `https://placehold.co/600x450/F6E5AC/4A3B12?text=2027+${index + 1}`;
+                };
+
+                imgWrapper.appendChild(img);
+
+                if (isCover) {
+                    const overlay = document.createElement('div');
+                    overlay.className = 'absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-black/70 via-black/30 to-transparent text-left';
+                    overlay.innerHTML = `
+                        <div class="text-white font-bold text-base leading-tight">${photo.label || 'Portada 2027'}</div>
+                        <div class="text-white/90 text-xs">${photo.sublabel || 'Lo primero que ve'}</div>
+                    `;
+                    imgWrapper.appendChild(overlay);
+                }
+
+                card.appendChild(imgWrapper);
+                return card;
+            }
+
+            function renderPhotos2027() {
+                const photos = getPhotos2027().slice(0, 6);
+                photos2027Count.textContent = `${photos.length} de 6`;
+                photos2027Grid.innerHTML = '';
+
+                if (!photos.length) return;
+
+                photos2027Grid.appendChild(createPolaroidGoldElement(photos[0], 0, true));
+
+                for (let i = 1; i < photos.length; i += 2) {
+                    const pair = photos.slice(i, i + 2);
+                    if (pair.length === 1) {
+                        const soloWrap = document.createElement('div');
+                        soloWrap.className = 'w-1/2 mx-auto';
+                        soloWrap.appendChild(createPolaroidGoldElement(pair[0], i, false));
+                        photos2027Grid.appendChild(soloWrap);
+                    } else {
+                        const row = document.createElement('div');
+                        row.className = 'grid grid-cols-2 gap-3.5';
+                        pair.forEach((p, idx) => {
+                            row.appendChild(createPolaroidGoldElement(p, i + idx, false));
+                        });
+                        photos2027Grid.appendChild(row);
+                    }
+                }
+            }
+
+            inputPhotos2027.addEventListener('change', (e) => {
+                const files = Array.from(e.target.files || []);
+                if (!files.length) return;
+
+                const current = getPhotos2027();
+                const slots = Math.max(0, 6 - current.length);
+                const selected = files.slice(0, slots || 6);
+                const tilts = ['-1.5deg', '1.5deg', '-1.2deg', '1.2deg', '-0.8deg', '0.8deg'];
+
+                Promise.all(
+                    selected.map((file, idx) => new Promise((resolve) => {
+                        const reader = new FileReader();
+                        reader.onload = () => resolve({
+                            label: idx === 0 && slots === 6 ? 'Portada 2027' : `Meta ${idx + 1}`,
+                            sublabel: 'Lo primero que ve',
+                            url: reader.result,
+                            tilt: tilts[idx % tilts.length]
+                        });
+                        reader.onerror = () => resolve(null);
+                        reader.readAsDataURL(file);
+                    }))
+                ).then((loaded) => {
+                    const valid = loaded.filter(Boolean);
+                    if (!valid.length) return;
+                    const updated = slots > 0 ? current.concat(valid).slice(0, 6) : valid.slice(0, 6);
+                    savePhotos2027(updated);
+                    renderPhotos2027();
+                    showToast('Fotos de 2027 actualizadas');
+                });
+
+                e.target.value = '';
+            });
+
+            function setEditMode2026(isEditing) {
+                if (isEditing) {
+                    readCarta2026.classList.add('hidden');
+                    editCarta2026.classList.remove('hidden');
+                    labelEdit2026.textContent = 'Cancelar';
+                } else {
+                    readCarta2026.classList.remove('hidden');
+                    editCarta2026.classList.add('hidden');
+                    labelEdit2026.textContent = 'Editar';
+                }
+            }
+
+            function setEditMode2027(isEditing) {
+                if (isEditing) {
+                    readCarta2027.classList.add('hidden');
+                    editCarta2027.classList.remove('hidden');
+                    labelEdit2027.textContent = 'Cancelar';
+                } else {
+                    readCarta2027.classList.remove('hidden');
+                    editCarta2027.classList.add('hidden');
+                    labelEdit2027.textContent = 'Editar';
+                }
+            }
+
+            function setEditModePlanes(isEditing) {
+                if (isEditing) {
+                    readPlanes2027.classList.add('hidden');
+                    editPlanes2027.classList.remove('hidden');
+                    labelEditPlanes.textContent = 'Cancelar';
+                } else {
+                    readPlanes2027.classList.remove('hidden');
+                    editPlanes2027.classList.add('hidden');
+                    labelEditPlanes.textContent = 'Editar';
+                }
+            }
+
+            // Botones de navegación
+            document.getElementById('btnOpenCarta2026').addEventListener('click', () => {
+                setEditMode2026(false);
+                showView(viewCarta2026);
+            });
+            document.getElementById('btnBackFrom2026').addEventListener('click', () => showView(viewHome));
+
+            const iconCarta2027 = document.getElementById('iconCarta2027');
+            const badgeCarta2027 = document.getElementById('badgeCarta2027');
+
+            function isCarta2027Unlocked() {
+                return Date.now() >= targetDate;
+            }
+
+            function updateCarta2027LockUI() {
+                if (isCarta2027Unlocked()) {
+                    iconCarta2027.className = 'fa-solid fa-envelope-open-text text-[#8A6D1D]';
+                    badgeCarta2027.innerHTML = '<i class="fa-solid fa-chevron-right text-xs opacity-70"></i>';
+                } else {
+                    iconCarta2027.className = 'fa-solid fa-lock text-[#8A6D1D]';
+                    badgeCarta2027.textContent = '1 ene 2027';
+                }
+            }
+
+            document.getElementById('btnOpenCarta2027').addEventListener('click', () => {
+                if (!isCarta2027Unlocked()) {
+                    const diff = Math.max(0, targetDate - Date.now());
+                    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+                    showToast(`Se abre en ${days}d ${hours}h ${minutes}m ✨`);
+                    return;
+                }
+                setEditMode2027(false);
+                showView(viewCarta2027);
+                launchFireworksBurst(6, ['#2563EB', '#3B82F6', '#38BDF8', '#7DD3FC', '#7C3AED', '#9333EA', '#A855F7', '#C084FC']);
+            });
+            document.getElementById('btnBackFrom2027').addEventListener('click', () => showView(viewHome));
+
+            document.getElementById('btnOpenPlanes2027').addEventListener('click', () => {
+                setEditModePlanes(false);
+                showView(viewPlanes2027);
+            });
+            document.getElementById('btnBackFromPlanes').addEventListener('click', () => showView(viewHome));
+
+            // Edición Carta 2026
+            document.getElementById('btnEdit2026').addEventListener('click', () => {
+                const isHidden = editCarta2026.classList.contains('hidden');
+                setEditMode2026(isHidden);
+            });
+            document.getElementById('btnSave2026').addEventListener('click', () => {
+                const val = textareaCarta2026.value;
+                localStorage.setItem(KEY_CARTA_2026, val);
+                readCarta2026.textContent = val;
+                setEditMode2026(false);
+                showToast('Carta 2026 guardada');
+            });
+
+            // Edición Carta 2027
+            document.getElementById('btnEdit2027').addEventListener('click', () => {
+                const isHidden = editCarta2027.classList.contains('hidden');
+                setEditMode2027(isHidden);
+            });
+            document.getElementById('btnSave2027').addEventListener('click', () => {
+                const val = textareaCarta2027.value;
+                localStorage.setItem(KEY_CARTA_2027, val);
+                readCarta2027.textContent = val;
+                setEditMode2027(false);
+                showToast('Carta 2027 guardada');
+            });
+
+            // Edición Planes de este nuevo año
+            document.getElementById('btnEditPlanes').addEventListener('click', () => {
+                const isHidden = editPlanes2027.classList.contains('hidden');
+                setEditModePlanes(isHidden);
+            });
+            document.getElementById('btnSavePlanes').addEventListener('click', () => {
+                const val = textareaPlanes2027.value;
+                localStorage.setItem(KEY_PLANES_2027, val);
+                renderPlanesCards(val);
+                setEditModePlanes(false);
+                showToast('Planes guardados');
+            });
+
+            // Linktree editable
+            const linksContainer = document.getElementById('linksContainer');
+            const linksDivider = document.getElementById('linksDivider');
+            const configModal = document.getElementById('configModal');
+            const configLinksList = document.getElementById('configLinksList');
+
+            function getLinks() {
+                try {
+                    const saved = localStorage.getItem(KEY_LINKS);
+                    return saved ? JSON.parse(saved) : defaultLinks;
+                } catch (e) {
+                    return defaultLinks;
+                }
+            }
+
+            function renderLinks() {
+                const links = getLinks();
+                linksContainer.innerHTML = '';
+                if (!links.length) {
+                    linksDivider.classList.add('hidden');
+                    linksDivider.classList.remove('flex');
+                    return;
+                }
+                linksDivider.classList.remove('hidden');
+                linksDivider.classList.add('flex');
+                links.forEach(item => {
+                    const a = document.createElement('a');
+                    a.href = item.url || '#';
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    a.className = 'w-full py-3 px-4 rounded-2xl bg-white/75 hover:bg-white border border-[#E2C8AE] text-sm font-medium text-[#4A3525] transition flex items-center justify-between active:scale-[0.98] shadow-sm';
+                    a.innerHTML = `<span class="flex items-center gap-2.5"><i class="${item.icon || 'fa-solid fa-link'} text-[#8B6547]"></i>${item.label || 'Enlace'}</span><i class="fa-solid fa-arrow-up-right-from-square text-[11px] opacity-60"></i>`;
+                    linksContainer.appendChild(a);
+                });
+            }
+
+            function renderConfigInputs() {
+                const links = getLinks();
+                configLinksList.innerHTML = '';
+                links.forEach((item) => addConfigRow(item.label, item.url, item.icon));
+            }
+
+            function addConfigRow(label = '', url = '', icon = 'fa-solid fa-link') {
+                const row = document.createElement('div');
+                row.className = 'bg-white/5 border border-white/10 rounded-xl p-2.5 flex flex-col gap-2';
+                row.innerHTML = `
+                    <div class="flex gap-2">
+                        <input type="text" placeholder="Nombre" value="${label}" class="cfg-label flex-1 bg-black/30 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-amber-400">
+                        <button type="button" class="btn-remove-row px-2.5 rounded-lg bg-red-500/20 hover:bg-red-500/35 text-red-300 text-xs">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                    <input type="text" placeholder="https://..." value="${url}" class="cfg-url w-full bg-black/30 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-amber-400">
+                    <input type="hidden" class="cfg-icon" value="${icon}">
+                `;
+                row.querySelector('.btn-remove-row').addEventListener('click', () => row.remove());
+                configLinksList.appendChild(row);
+            }
+
+            document.getElementById('btnOpenConfig').addEventListener('click', () => {
+                renderConfigInputs();
+                configModal.classList.remove('hidden');
+                configModal.classList.add('flex');
+            });
+
+            document.getElementById('btnCloseConfig').addEventListener('click', () => {
+                configModal.classList.add('hidden');
+                configModal.classList.remove('flex');
+            });
+
+            document.getElementById('btnAddLink').addEventListener('click', () => addConfigRow());
+
+            document.getElementById('btnSaveConfig').addEventListener('click', () => {
+                const rows = configLinksList.querySelectorAll(':scope > div');
+                const updated = [];
+                rows.forEach(r => {
+                    const label = r.querySelector('.cfg-label').value.trim();
+                    const url = r.querySelector('.cfg-url').value.trim();
+                    const icon = r.querySelector('.cfg-icon').value.trim() || 'fa-solid fa-link';
+                    if (label || url) updated.push({ label: label || 'Enlace', url: url || '#', icon });
+                });
+                localStorage.setItem(KEY_LINKS, JSON.stringify(updated));
+                renderLinks();
+                configModal.classList.add('hidden');
+                configModal.classList.remove('flex');
+                showToast('Enlaces guardados');
+            });
+
+            // Compartir
+            document.getElementById('btnShare').addEventListener('click', async () => {
+                const shareData = {
+                    title: 'Flyer Año Nuevo 2027',
+                    text: 'Mira mi cuenta regresiva y cartas para el 2027 ✨',
+                    url: window.location.href
+                };
+                try {
+                    if (navigator.share) {
+                        await navigator.share(shareData);
+                    } else {
+                        const input = document.createElement('input');
+                        input.value = window.location.href;
+                        document.body.appendChild(input);
+                        input.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(input);
+                        showToast('Enlace copiado al portapapeles');
+                    }
+                } catch (e) {
+                    showToast('No se pudo compartir');
+                }
+            });
+
+            // Temporizador hacia 1 de enero de 2027
+            const targetDate = new Date('2027-01-01T00:00:00').getTime();
+            const cdDays = document.getElementById('cdDays');
+            const cdHours = document.getElementById('cdHours');
+            const cdMinutes = document.getElementById('cdMinutes');
+            const cdSeconds = document.getElementById('cdSeconds');
+            const statusSubtitle = document.getElementById('statusSubtitle');
+            let celebrated = false;
+
+            function pad(n) { return String(n).padStart(2, '0'); }
+
+            function updateCountdown() {
+                const now = Date.now();
+                const diff = targetDate - now;
+
+                updateCarta2027LockUI();
+
+                if (diff <= 0) {
+                    cdDays.textContent = '00';
+                    cdHours.textContent = '00';
+                    cdMinutes.textContent = '00';
+                    cdSeconds.textContent = '00';
+                    statusSubtitle.textContent = '🎉 ¡Feliz Año Nuevo 2027! 🎉';
+                    if (!celebrated) {
+                        celebrated = true;
+                        launchFireworksBurst(5);
+                    }
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / (1000 * 60)) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                cdDays.textContent = pad(days);
+                cdHours.textContent = pad(hours);
+                cdMinutes.textContent = pad(minutes);
+                cdSeconds.textContent = pad(seconds);
+            }
+
+            // Fuegos artificiales en Canvas
+            const canvas = document.getElementById('fireworksCanvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+
+            function spawnFirework(x, y, palette) {
+                const colors = palette || ['#2563EB', '#3B82F6', '#38BDF8', '#7DD3FC', '#7C3AED', '#9333EA', '#A855F7', '#C084FC'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                for (let i = 0; i < 40; i++) {
+                    const angle = (Math.PI * 2 * i) / 40 + Math.random() * 0.2;
+                    const speed = 1.5 + Math.random() * 4;
+                    particles.push({
+                        x, y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        alpha: 1,
+                        color,
+                        size: 1.8 + Math.random() * 2.2
+                    });
+                }
+            }
+
+            function launchFireworksBurst(count = 3, palette = null) {
+                resizeCanvas();
+                for (let i = 0; i < count; i++) {
+                    setTimeout(() => {
+                        const x = 60 + Math.random() * (canvas.width - 120);
+                        const y = 70 + Math.random() * (canvas.height * 0.45);
+                        spawnFirework(x, y, palette);
+                    }, i * 320);
+                }
+            }
+
+            function animateFireworks() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += 0.04;
+                    p.alpha -= 0.015;
+                    if (p.alpha <= 0) {
+                        particles.splice(i, 1);
+                        continue;
+                    }
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+                requestAnimationFrame(animateFireworks);
+            }
+
+            document.getElementById('btnTestFireworks').addEventListener('click', () => launchFireworksBurst(4));
+            window.addEventListener('resize', resizeCanvas);
+
+            // Inicialización
+            renderLetters();
+            renderPhotos2026();
+            renderPhotos2027();
+            renderLinks();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            resizeCanvas();
+            animateFireworks();
+        })();
+    </script>
+</body>
+</html>
